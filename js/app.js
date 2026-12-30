@@ -184,7 +184,7 @@
     $$("[data-i18n]").forEach((el) => { el.textContent = get(T, el.dataset.i18n) ?? ""; });
     $$("[data-i18n-html]").forEach((el) => { el.innerHTML = get(T, el.dataset.i18nHtml) ?? ""; });
     $("#lang-toggle").textContent = lang === "zh" ? "EN" : "中文";
-    const resumeHref = lang === "zh" ? "assets/resume-zh.pdf?v=15" : "assets/resume.pdf?v=15";
+    const resumeHref = lang === "zh" ? "assets/resume-zh.pdf?v=16" : "assets/resume.pdf?v=15";
     const resumeName = lang === "zh" ? "Mingxuan_Teng_Resume_zh.pdf" : "Mingxuan_Teng_Resume.pdf";
     $$(".resume-link").forEach((a) => {
       a.href = resumeHref;
