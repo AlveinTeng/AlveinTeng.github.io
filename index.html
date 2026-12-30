@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alvein Teng — AI Infrastructure, GPU Kernels &amp; Performance</title>
+  <meta name="description" content="Software engineer focused on AI infrastructure, GPU kernels, and performance. GaussForge: a realtime 3D Gaussian Splatting renderer in C++, CUDA, and OpenGL." />
+  <meta name="theme-color" content="#06070b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=18" />
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo mono" href="#top">~/alvein<span class="blink">_</span></a>
+    <nav class="nav-links">
+      <a href="#gaussforge" data-i18n="nav.project"></a>
+      <a href="#bench" data-i18n="nav.bench"></a>
+      <a href="#labs" data-i18n="nav.labs"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="chip mono" id="palette-open" aria-label="Command palette">
+        <span class="kbd">⌘K</span>
+      </button>
+      <button class="chip mono" id="lang-toggle">中文</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="splat-bg" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow mono" data-i18n="hero.eyebrow"></p>
+        <h1 class="name">
+          <span class="glitch" data-text="Alvein Teng">Alvein Teng</span>
+        </h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="cta">
+          <a class="btn primary" href="#gaussforge" data-i18n="hero.cta1"></a>
+          <a class="btn" href="assets/resume.pdf?v=13" target="_blank" rel="noopener" data-i18n="hero.cta2"></a>
+          <a class="btn ghost" href="https://github.com/AlveinTeng" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <div class="hud mono" id="hud" aria-live="off"></div>
+        <p class="hint mono" data-i18n="hero.hint"></p>
+        <a class="scroll-cue" href="#gaussforge" aria-label="scroll"><span></span></a>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT -->
+    <section class="section" id="gaussforge">
+      <div class="section-head reveal">
+        <p class="kicker mono">01 — <span data-i18n="gf.kicker"></span></p>
+        <h2><span class="grad">GaussForge</span></h2>
+        <p class="sub" data-i18n="gf.sub"></p>
+        <div class="tags" id="gf-tags"></div>
+      </div>
+
+      <div class="window reveal">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title mono">./build/gaussforge --ply garden_30000.ply --cam 2</span>
+        </div>
+        <div class="media" id="demo-media">
+          <video id="demo-video" src="assets/demo.mp4" poster="assets/shots/garden.png?v=2" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="media-fallback mono">
+            <span class="pulse"></span>
+            <span data-i18n="gf.videoFallback"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars" id="pillars"></div>
+
+      <h3 class="h3 reveal" data-i18n="gf.pipelineTitle"></h3>
+      <div class="pipeline reveal" id="pipeline"></div>
+
+      <h3 class="h3 reveal" data-i18n="gf.compareTitle"></h3>
+      <div class="compares" id="compares"></div>
+
+      <h3 class="h3 reveal" data-i18n="gf.codeTitle"></h3>
+      <div class="code-card reveal">
+        <div class="tabs" id="code-tabs"></div>
+        <pre class="code mono"><code id="code-view"></code></pre>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section class="section" id="bench">
+      <div class="section-head reveal">
+        <p class="kicker mono">02 — <span data-i18n="bench.kicker"></span></p>
+        <h2 data-i18n="bench.title"></h2>
+        <p class="sub" data-i18n="bench.sub"></p>
+      </div>
+      <div class="bench-grid" id="bench-grid"></div>
+    </section>
+
+    <!-- LABS -->
+    <section class="section" id="labs">
+      <div class="section-head reveal">
+        <p class="kicker mono">03 — <span data-i18n="labs.kicker"></span></p>
+        <h2 data-i18n="labs.title"></h2>
+        <p class="sub" data-i18n="labs.sub"></p>
+      </div>
+      <div class="labs" id="labs-grid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <p class="kicker mono">04 — <span data-i18n="about.kicker"></span></p>
+        <h2 data-i18n="about.title"></h2>
+      </div>
+      <div class="about">
+        <div class="about-text reveal" id="about-text"></div>
+        <div class="stack reveal" id="stack"></div>
+      </div>
+      <div class="more" id="more"></div>
+    </section>
+
+    <!-- TERMINAL (easter egg at the end, not between hero and work) -->
+    <section class="section" id="terminal">
+      <p class="kicker mono term-head reveal" data-i18n="terminal.title"></p>
+      <div class="term reveal" id="term">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title mono">alvein@rtx3070: ~</span>
+        </div>
+        <div class="term-body mono" id="term-body"></div>
+        <div class="term-chips">
+          <button type="button" class="term-chip mono" data-cmd="whoami">whoami</button>
+          <button type="button" class="term-chip mono" data-cmd="bench">bench</button>
+          <button type="button" class="term-chip mono" data-cmd="lod">lod</button>
+          <button type="button" class="term-chip mono" data-cmd="nvidia-smi">nvidia-smi</button>
+          <button type="button" class="term-chip mono" data-cmd="hire">hire</button>
+        </div>
+        <form class="term-input mono" id="term-form" autocomplete="off">
+          <span class="prompt">alvein@rtx3070:~$</span>
+          <input id="term-in" spellcheck="false" aria-label="terminal input" />
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <p class="kicker mono reveal">05 — <span data-i18n="contact.kicker"></span></p>
+      <h2 class="big reveal" data-i18n-html="contact.title"></h2>
+      <div class="cta reveal">
+        <a class="btn primary" id="email-btn" href="mailto:mingxuan.teng@alumni.utoronto.ca">mingxuan.teng@alumni.utoronto.ca</a>
+        <a class="btn" href="https://github.com/AlveinTeng" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn ghost" href="assets/resume.pdf?v=13" target="_blank" rel="noopener" data-i18n="hero.cta2"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Alvein Teng</span>
+    <span data-i18n="footer.built"></span>
+  </footer>
+
+  <!-- COMMAND PALETTE -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box">
+      <input id="palette-in" class="mono" spellcheck="false" />
+      <ul id="palette-list" class="mono"></ul>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast"></div>
+
+  <script src="js/content.js?v=21"></script>
+  <script src="js/splat.js?v=8"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
